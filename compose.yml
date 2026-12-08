@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgis/postgis:17-3.6
+    environment: 
+      POSTGRES_DB: devops_lab3
+      POSTGRES_USER: direing_eye
+      POSTGRES_PASSWORD: "012345678"
+  
+      
+    volumes: 
+      - box:/var/lib/postgresql/data
+  
+      
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "direing_eye", "-d", "devops_lab3"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    
+    
+  backend:
+    image: ghcr.io/nelkor/moscow-events
+    environment:
+      PG_DB_NAME: devops_lab3
+      PG_USER_NAME: direing_eye
+      PG_USER_PASSWORD: "012345678"
+    depends_on:
+      db:
+        condition: service_healthy  
+
+  frontend:
+    build: ./frontend             
+    ports:
+      - "8080:80"                   
+    depends_on:
+      - backend
+
+volumes:
+  box:
