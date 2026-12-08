@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Календарь выступлений</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Календарь выступлений</h1>
+      <label>Артист
+        <select id="artist" disabled></select>
+      </label>
+    </header>
+
+    <nav aria-label="Переключение недель">
+      <button id="prev" type="button">← Неделя</button>
+      <h2 id="range" aria-live="polite"></h2>
+      <button id="next" type="button">Неделя →</button>
+    </nav>
+    <div class="jumps">
+      <button id="prevEvent" type="button">Предыдущее выступление</button>
+      <button id="home" type="button">Исходная неделя</button>
+      <button id="nextEvent" type="button">Следующее выступление</button>
+      <label>Дата <input id="date" type="date"></label>
+    </div>
+
+    <p id="status" role="status">Загрузка…</p>
+    <button id="retry" type="button" hidden>Повторить</button>
+    <ol id="week"></ol>
+    <p class="note">Время указано московское.</p>
+  </main>
+
+  <dialog id="details">
+    <form method="dialog"><button aria-label="Закрыть">✕</button></form>
+    <div id="detailsBody"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
